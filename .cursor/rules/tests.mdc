@@ -9,4 +9,5 @@ alwaysApply: false
 - `node:test` + `node:assert/strict`, files `test/**/*.test.js`. Run one with `node --test test/<name>.test.js`.
 - Build the context with `test/fakes` (fake bus, event classes, in-memory `node:sqlite`); events carry v1 payloads shaped like OpenMarket's contract fixtures.
 - Hash tests use the official AEAT vectors in `test/vectors`, never values computed by the code under test.
+- Property tests are `test/**/*.property.test.js` (fast-check, a devDependency). They sit beside those vectors. PR runs use 100 runs (`FC_NUM_RUNS` overrides) and print the seed. `node:test` does not retry, and these tests must not add one. Never weaken, narrow or delete a property to make it pass.
 - Assert what the caller sees: rows written, subscribers registered, errors thrown. Never weaken, skip or delete a test to pass.
